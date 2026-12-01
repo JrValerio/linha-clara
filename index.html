@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Linha Clara: loja fictícia de moda feminina em Atibaia. Conheça a coleção e experimente a sacola sem cobrança.">
+<title>Linha Clara — Moda Feminina</title>
+<link rel="preload" as="image" href="assets/vestido-linho-frente.webp">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#inicio">Ir para o conteúdo</a>
+
+<header class="site-header">
+<div class="section-inner header-inner" style="padding:0 20px;">
+<a href="#inicio" class="logo" aria-label="Linha Clara, voltar ao início">LINHA CLARA</a>
+<nav aria-label="Navegação principal" class="nav-links">
+<a href="#colecao">Coleção</a>
+<a href="#look">Compre o look</a>
+<a href="#tamanhos">Tamanhos</a>
+<a href="#atendimento">Atendimento</a>
+</nav>
+<button type="button" class="bag-btn" id="bagOpen" aria-label="Abrir sacola, 0 itens" aria-controls="drawer" aria-expanded="false">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+<span class="bag-count" id="bagCount" aria-hidden="true">0</span>
+</button>
+</div>
+</header>
+
+<main>
+
+<!-- 1. HERO -->
+<section id="inicio" class="hero">
+<div class="hero-left">
+<span class="hero-brand">LINHA CLARA</span>
+<p class="demo-kicker">Projeto fictício de portfólio</p>
+<h1 class="hero-title serif">Peças que combinam com a sua rotina</h1>
+<p class="hero-lede">Vestidos leves, camisas, alfaiataria e conjuntos — do trabalho ao fim de semana. Feito em Atibaia.</p>
+<div>
+<a href="#colecao" class="btn-olive">Ver coleção</a>
+</div>
+</div>
+<div class="hero-right">
+<img class="hero-img" src="assets/vestido-linho-frente.webp" alt="Editorial de moda: modelo usando Vestido Linho Atibaia em tom marfim claro" width="900" height="1125">
+<span class="hero-caption">LOOK 01 — VESTIDO LINHO ATIBAIA</span>
+</div>
+</section>
+
+<hr class="divider">
+
+<!-- 2. COLEÇÃO -->
+<section id="colecao" class="section section-alt">
+<div class="section-inner">
+<div class="section-head">
+<div>
+<span class="eyebrow-pill">Catálogo</span>
+<h2 class="section-title">Coleção</h2>
+<p class="section-sub">Cada peça tem tecido, caimento e cores pensados para o dia a dia. Filtre por categoria e tamanho. As fotos ilustram a cor principal de cada peça.</p>
+</div>
+<p class="result-count" id="resultCount" aria-live="polite">4 peças</p>
+</div>
+
+<div class="filters">
+<div class="filter-row" role="group" aria-labelledby="lblCat">
+<span class="filter-label" id="lblCat">Categoria</span>
+<button type="button" class="chip" data-cat="todos" aria-pressed="true">Todos</button>
+<button type="button" class="chip" data-cat="vestidos" aria-pressed="false">Vestidos</button>
+<button type="button" class="chip" data-cat="camisas" aria-pressed="false">Camisas</button>
+<button type="button" class="chip" data-cat="alfaiataria" aria-pressed="false">Alfaiataria</button>
+</div>
+<div class="filter-row" role="group" aria-labelledby="lblTam">
+<span class="filter-label" id="lblTam">Tamanho</span>
+<button type="button" class="chip" data-size-filter="todos" aria-pressed="true">Todos</button>
+<button type="button" class="chip" data-size-filter="P" aria-pressed="false" aria-label="Tamanho P">P</button>
+<button type="button" class="chip" data-size-filter="M" aria-pressed="false" aria-label="Tamanho M">M</button>
+<button type="button" class="chip" data-size-filter="G" aria-pressed="false" aria-label="Tamanho G">G</button>
+<button type="button" class="chip" data-size-filter="GG" aria-pressed="false" aria-label="Tamanho GG">GG</button>
+</div>
+</div>
+
+<div class="grid" id="productGrid"></div>
+</div>
+</section>
+
+<!-- 3. COMPRE O LOOK -->
+<section id="look" class="section">
+<div class="section-inner">
+<div class="section-head">
+<div>
+<span class="eyebrow-pill">Produções</span>
+<h2 class="section-title">Compre o look</h2>
+<p class="section-sub">Três combinações completas. Adicione o look inteiro ou escolha peça por peça.</p>
+</div>
+</div>
+<div class="looks-grid" id="looksGrid"></div>
+</div>
+</section>
+
+<!-- 4. TAMANHOS -->
+<section id="tamanhos" class="section section-alt">
+<div class="section-inner">
+<div class="section-head">
+<div>
+<span class="eyebrow-pill">Guia</span>
+<h2 class="section-title">Guia de tamanhos</h2>
+<p class="section-sub">Medidas do corpo em centímetros. Confira também as notas de caimento de cada peça.</p>
+</div>
+</div>
+<div class="guide-grid">
+<div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Tabela de medidas, role para o lado para ver tudo">
+<table class="size-table">
+<caption>Medidas do corpo (cm)</caption>
+<thead>
+<tr><th scope="col">Medida</th><th scope="col">P</th><th scope="col">M</th><th scope="col">G</th><th scope="col">GG</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Busto</th><td>84–86</td><td>88–90</td><td>92–95</td><td>97–100</td></tr>
+<tr><th scope="row">Cintura</th><td>64–66</td><td>68–70</td><td>73–75</td><td>78–81</td></tr>
+<tr><th scope="row">Quadril</th><td>92–94</td><td>96–98</td><td>101–103</td><td>106–109</td></tr>
+
+</tbody>
+</table>
+</div>
+<p class="card-meta" style="margin-top:12px;">Use fita métrica flexível, sem roupa por cima do corpo.</p>
+</div>
+<div>
+<h3 class="serif" style="font-size:1.4rem;margin:0 0 6px;">Como se medir</h3>
+<p class="card-meta" style="margin-bottom:14px;">Três medidas simples, feitas de pé e com postura relaxada.</p>
+<ol class="steps">
+<li>Busto: passe a fita na parte mais larga, sob os braços.</li>
+<li>Cintura: meça no ponto mais estreito do tronco, acima do umbigo.</li>
+<li>Quadril: meça na parte mais larga, cerca de 20 cm abaixo da cintura.</li>
+<li>Compare com a tabela e escolha o tamanho mais próximo.</li>
+</ol>
+<div class="fit-notes">
+<h4 class="caps" style="margin:0 0 8px;color:var(--text-muted);">Notas de caimento</h4>
+<p><strong>Vestido Linho Atibaia:</strong> modelagem ampla, comprimento midi.</p>
+<p><strong>Vestido Midi Cru:</strong> cintura ajustada, comprimento midi.</p>
+<p><strong>Camisa Oxford Marfim:</strong> modelagem reta e ampla.</p>
+<p><strong>Calça Alfaiataria Areia:</strong> cintura alta com pregas, caimento alinhado.</p>
+</div>
+<div class="tip">Entre dois tamanhos? Escolha o maior para caimento fluido.</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 5. SACOLA E ATENDIMENTO -->
+<section id="atendimento" class="section">
+<div class="section-inner">
+<div class="section-head">
+<div>
+<span class="eyebrow-pill">Atendimento</span>
+<h2 class="section-title">Entrega, troca e contato</h2>
+<p class="section-sub">Informações básicas para a sua compra. Tudo aqui é ilustrativo.</p>
+</div>
+</div>
+<div class="service-grid">
+<div class="service-block">
+<span class="caps" style="color:var(--text-muted);">Entrega</span>
+<h3>Atibaia e região</h3>
+<p>Entregas próprias para Atibaia, Bom Jesus dos Perdões e Nazaré Paulista em até 2 dias úteis.</p>
+<p class="card-meta">Frete grátis acima de R$ 300 na região.</p>
+</div>
+<div class="service-block">
+<span class="caps" style="color:var(--text-muted);">Troca</span>
+<h3>Até 30 dias</h3>
+<p>Troque tamanho ou cor em até 30 dias, com a peça sem uso e com etiqueta.</p>
+<p class="card-meta">Exemplo de política para esta loja fictícia.</p>
+</div>
+<div class="service-block">
+<span class="caps" style="color:var(--text-muted);">Contato</span>
+<h3>Fale com a gente</h3>
+<p>Exemplo: segunda a sábado, das 9h às 18h.</p>
+<p class="card-meta">Canal fictício, sem envio de mensagens.</p>
+</div>
+</div>
+
+<hr class="divider" style="margin:56px 0 48px;">
+
+<div class="contact-section">
+<div>
+<span class="eyebrow-pill">Simulação</span>
+<h3 class="serif" style="font-size:2rem;margin:12px 0 8px;">Finalize sua sacola</h3>
+<p class="card-meta">Confira uma finalização de exemplo, sem informar dados pessoais.</p>
+<p class="card-meta" style="margin-top:12px;">Adicione peças à sacola pelo catálogo e abra a sacola para ver o subtotal.</p>
+<button type="button" class="btn-line" id="bagOpenInline" style="margin-top:16px;">Abrir sacola</button>
+</div>
+<div class="contact-form">
+<div><span class="field-label">Entrega de exemplo</span><p class="field-input">Retirada em Atibaia · sem frete</p></div>
+<div><span class="field-label">Subtotal das peças</span><p class="field-input" id="checkoutSubtotal">R$ 0,00</p></div>
+<div><button type="button" class="btn-olive" id="checkoutBtn">Simular finalização</button>
+<p class="checkout-msg" id="checkoutMsg" role="status"></p></div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- SACOLA DRAWER -->
+<dialog class="drawer" id="drawer" aria-labelledby="drawerTitle">
+<div class="drawer-head">
+<div>
+<h2 class="serif" id="drawerTitle" style="font-size:1.5rem;margin:0;">Sacola</h2>
+<p class="card-meta" style="margin:2px 0 0;" id="drawerSub">Nenhum item</p>
+</div>
+<button type="button" class="btn-line" id="drawerClose" aria-label="Fechar sacola">Fechar</button>
+</div>
+<div class="drawer-body" id="drawerBody"></div>
+<div class="drawer-foot">
+<div class="subtotal-row">
+<span class="card-meta">Subtotal</span>
+<span class="subtotal-value" id="subtotal">R$ 0,00</span>
+</div>
+<p class="card-meta" style="margin:0 0 12px;">Valor de demonstração. Nada será cobrado.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;">
+<button type="button" class="btn-line" id="clearBag">Esvaziar sacola</button>
+<button type="button" class="btn-olive" id="drawerCheckout" style="flex:1;">Ir para finalização</button>
+</div>
+</div>
+</dialog>
+
+<footer class="site-footer">
+<div class="footer-grid">
+<div>
+<div class="logo" style="font-size:1.15rem;">LINHA CLARA</div>
+<p class="card-meta" style="margin-top:10px;">Moda feminina em Atibaia, SP. Peças leves para a rotina.</p>
+</div>
+<nav aria-label="Links do rodapé">
+<ul class="footer-links">
+<li><a href="#colecao">Coleção</a></li>
+<li><a href="#look">Compre o look</a></li>
+<li><a href="#tamanhos">Tamanhos</a></li>
+<li><a href="#atendimento">Atendimento</a></li>
+</ul>
+</nav>
+<div>
+<p class="card-meta" style="margin:0;">Sem canal de atendimento real</p>
+<p class="card-meta" style="margin:4px 0 0;">Atendimento ilustrativo.</p>
+</div>
+</div>
+<div class="demo-banner">
+<span>Projeto fictício de portfólio. Fotos geradas para demonstração. Nenhuma compra é realizada.</span>
+<span class="credit">Linha Clara · Feito em Atibaia</span>
+</div>
+</footer>
+
+
+<p class="site-status" id="siteStatus" role="status"></p>
+</body>
+</html>
